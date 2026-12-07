@@ -46,7 +46,7 @@ impl ConfigService {
         let smtp_transport = get_env_var("SMTP_TRANSPORT");
         let port_host = get_env_var("PORT_HOST");
 
-        println!(smtp_transport, smtp_password, email_address);
+        println!("smtp_transport={}, email_address={}", smtp_transport, email_address);
         ConfigService {
             database_url,
             access_token_private_key,
