@@ -15,13 +15,10 @@ pub struct ConfigService {
 
     // Additional keys from your list
     pub rust_log: String,
-    pub schema_synchronize: bool,
     pub host: String,
     pub port: u16,
     pub app_env: String,
     pub prod_database_url: String,
-    pub synchronize: bool,
-    pub auto_migrate: bool,
     pub email_address: String,
     pub smtp_password: String,
     pub smtp_transport: String,
@@ -40,18 +37,16 @@ impl ConfigService {
         let refresh_token_max_age = get_env_var("REFRESH_TOKEN_MAXAGE");
         // Additional keys from your list
         let rust_log = get_env_var("RUST_LOG");
-        let schema_synchronize = get_env_var("SCHEMA_SYNCHRONIZE").parse::<bool>().unwrap();
         let host = get_env_var("HOST");
         let port = get_env_var("PORT").parse::<u16>().unwrap();
         let app_env = get_env_var("APP_ENV");
         let prod_database_url = get_env_var("PROD_DATABASE_URL");
-        let synchronize = get_env_var("SYNCHRONIZE").parse::<bool>().unwrap();
-        let auto_migrate = get_env_var("AUTO_MIGRATE").parse::<bool>().unwrap();
         let email_address = get_env_var("EMAIL_ADDRESS");
         let smtp_password = get_env_var("SMTP_PASSWORD");
         let smtp_transport = get_env_var("SMTP_TRANSPORT");
         let port_host = get_env_var("PORT_HOST");
 
+        println!(smtp_transport, smtp_password, email_address);
         ConfigService {
             database_url,
             access_token_private_key,
@@ -61,13 +56,10 @@ impl ConfigService {
             refresh_token_max_age: refresh_token_max_age.parse::<i64>().unwrap(),
             refresh_token_expires_in,
             rust_log,
-            schema_synchronize,
             host,
             port,
             app_env,
             prod_database_url,
-            synchronize,
-            auto_migrate,
             email_address,
             smtp_password,
             smtp_transport,
